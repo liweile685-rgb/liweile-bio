@@ -140,6 +140,13 @@ input[type=range]{flex:1}
   .vword .w{width:120px;font-size:12px}
   .knitem{flex-wrap:wrap}
 }
+
+/* 底栏水印 */
+.wm-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(17,24,39,.92);color:#fff;text-align:center;padding:6px 12px;font-size:12.5px;line-height:1.55;letter-spacing:.3px;box-shadow:0 -2px 10px rgba(0,0,0,.14);pointer-events:none;user-select:none}
+.wm-bar b{color:#fbbf24;font-weight:700}
+.wm-bar span{display:inline-block;margin:0 8px}
+body{padding-bottom:46px}
+@media (max-width:640px){.wm-bar{font-size:11px;padding:5px 8px}.wm-bar span{display:block;margin:0}body{padding-bottom:64px}}
 </style>
 </head>
 <body>
@@ -833,5 +840,6 @@ refreshStats();
 refreshErrList();
 refreshResume();
 </script>
+<div class="wm-bar"><span><b>严禁私自分发</b>，举报奖励产品价值等值的现金</span><span>举报微信：19866807531</span></div>
 </body>
 </html>
