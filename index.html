@@ -147,6 +147,10 @@ input[type=range]{flex:1}
 .wm-bar span{display:inline-block;margin:0 8px}
 body{padding-bottom:46px}
 @media (max-width:640px){.wm-bar{font-size:11px;padding:5px 8px}.wm-bar span{display:block;margin:0}body{padding-bottom:64px}}
+.qnav{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.qnav .btn{margin-top:0;padding:8px 16px;font-size:14px}
+.qjumplab{color:var(--sub);font-size:13px;display:flex;align-items:center;gap:6px}
+.qjumplab input{width:72px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:14px}
 </style>
 </head>
 <body>
@@ -183,6 +187,7 @@ body{padding-bottom:46px}
       <div class="qpath" id="quizPath"></div>
       <div class="stem" id="quizStem"></div>
       <div id="quizOpts"></div>
+      <div class="qnav"><button class="btn ghost" onclick="navPrev('quiz')">◀ 上一题</button><span class="qjumplab">跳转第 <input type="number" id="quizJumpInput" min="1" onkeydown="if(event.key==='Enter')jumpToQ('quiz')"> 题</span><button class="btn ghost" onclick="jumpToQ('quiz')">跳转</button><button class="btn ghost" onclick="navNext('quiz')">下一题 ▶</button></div>
       <button class="btn" id="quizSubmitBtn" onclick="submitAns()">提交</button>
       <button class="btn ghost" id="quizNextBtn" style="display:none" onclick="nextQ()">下一题</button>
       <button class="btn ghost" id="quizSaveExitBtn" onclick="saveExit()">保存进度并退出</button>
@@ -219,6 +224,7 @@ body{padding-bottom:46px}
       <div class="qpath" id="errPath"></div>
       <div class="stem" id="errStem"></div>
       <div id="errOpts"></div>
+      <div class="qnav"><button class="btn ghost" onclick="navPrev('err')">◀ 上一题</button><span class="qjumplab">跳转第 <input type="number" id="errJumpInput" min="1" onkeydown="if(event.key==='Enter')jumpToQ('err')"> 题</span><button class="btn ghost" onclick="jumpToQ('err')">跳转</button><button class="btn ghost" onclick="navNext('err')">下一题 ▶</button></div>
       <button class="btn" id="errSubmitBtn" onclick="submitAns()">提交</button>
       <button class="btn ghost" id="errNextBtn" style="display:none" onclick="nextQ()">下一题</button>
       <button class="btn ghost" id="errSaveExitBtn" onclick="saveExit()">保存进度并退出</button>
@@ -448,6 +454,18 @@ function submitAns(prefix){
   else if(!ok){ if(errRemoved[cur.qid]) delete errRemoved[cur.qid]; delete errMark[cur.qid]; saveErrMaps(); refreshErrList(); refreshErrStats(); }
   answered = true;
   paintAnswered(p, ok);
+}
+function navPrev(prefix){
+  if(qi > 0){ qi--; showQ(); } else { alert('已是本题队列的第一题'); }
+}
+function navNext(prefix){
+  if(qi < queue.length - 1){ qi++; showQ(); } else { nextQ(); }
+}
+function jumpToQ(prefix){
+  const el = document.getElementById(prefix+'JumpInput');
+  const v = parseInt(el.value);
+  if(v >= 1 && v <= queue.length){ qi = v - 1; showQ(); el.value = ''; }
+  else { alert('请输入 1 到 ' + queue.length + ' 之间的题号'); }
 }
 function nextQ(prefix){
   const p = prefix || curPrefix;
