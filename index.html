@@ -841,5 +841,56 @@ refreshErrList();
 refreshResume();
 </script>
 <div class="wm-bar"><span><b>严禁私自分发</b>，举报奖励产品价值等值的现金</span><span>举报微信：19866807531</span></div>
+<!--EXPORT-BEGIN-->
+<script>
+/* 记录导出（仅 ?export=1 时出现）：把本浏览器里的刷题记录打包成可复制的文本，用于跨设备恢复。只读 localStorage。 */
+(function(){
+  try{
+    if(!/[?&]export=1(&|$)/.test(location.search)) return;
+    function b64(bytes){var s='';for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s);}
+    function build(){
+      var key=(typeof LS==='string')?LS:'bioquiz_v1';
+      var o={v:1,key:key,ts:new Date().toISOString(),origin:location.origin,
+             rec:localStorage.getItem(key)||'',
+             errmark:localStorage.getItem(key+'_errmark')||'',
+             errrem:localStorage.getItem(key+'_errrem')||''};
+      return JSON.stringify(o);
+    }
+    function show(txt,note){
+      var d=document.createElement('div');
+      d.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,.85);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box';
+      var card=document.createElement('div');
+      card.style.cssText='background:#fff;border-radius:12px;max-width:720px;width:100%;max-height:92vh;display:flex;flex-direction:column;padding:14px;box-sizing:border-box;font-family:sans-serif';
+      card.innerHTML='<div style="font-weight:700;font-size:16px;margin-bottom:6px">记录导出（恢复用）</div><div style="font-size:13px;color:#334155;line-height:1.6;margin-bottom:8px">'+note+'</div>';
+      var ta=document.createElement('textarea');
+      ta.readOnly=true; ta.value=txt;
+      ta.style.cssText='flex:1;min-height:180px;font-size:12px;line-height:1.4;word-break:break-all;border:1px solid #cbd5e1;border-radius:8px;padding:8px;box-sizing:border-box;background:#f8fafc';
+      card.appendChild(ta);
+      var bar=document.createElement('div'); bar.style.cssText='display:flex;gap:10px;margin-top:10px';
+      var b1=document.createElement('button'); b1.textContent='全选'; b1.style.cssText='flex:1;padding:12px;font-size:15px;border-radius:8px;border:1px solid #cbd5e1;background:#fff';
+      var b2=document.createElement('button'); b2.textContent='复制内容'; b2.style.cssText='flex:2;padding:12px;font-size:15px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-weight:700';
+      var b3=document.createElement('button'); b3.textContent='关闭'; b3.style.cssText='flex:1;padding:12px;font-size:15px;border-radius:8px;border:1px solid #cbd5e1;background:#fff';
+      b1.onclick=function(){ try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);}catch(e){} };
+      b2.onclick=function(){ try{ ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length); var ok=false; try{ok=document.execCommand('copy');}catch(e){} if(!ok&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value);} b2.textContent='已复制，请粘贴发送'; setTimeout(function(){b2.textContent='复制内容';},2500);}catch(e){} };
+      b3.onclick=function(){ try{document.body.removeChild(d);}catch(e){} };
+      bar.appendChild(b1); bar.appendChild(b2); bar.appendChild(b3);
+      card.appendChild(bar);
+      d.appendChild(card); document.body.appendChild(d);
+    }
+    var raw=build();
+    var note='把下面整段内容（以 BQZ1: 开头）复制后发给管理员，用于把你的这份记录合并回常用浏览器/恢复进度。';
+    if(typeof CompressionStream==='function' && typeof Response==='function' && typeof Blob==='function'){
+      new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(function(buf){
+        show('BQZ1:GZ:'+b64(new Uint8Array(buf)), note+'（已压缩，通常几 KB 到十几 KB）');
+      })['catch'](function(){ show('BQZ1:RAW:'+b64(new TextEncoder().encode(raw)), note+'（未压缩，较长）'); });
+    } else if(typeof TextEncoder==='function'){
+      show('BQZ1:RAW:'+b64(new TextEncoder().encode(raw)), note+'（未压缩，较长）');
+    } else {
+      show(raw, note);
+    }
+  }catch(e){}
+})();
+</script>
+<!--EXPORT-END-->
 </body>
 </html>
